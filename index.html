@@ -1,30 +1,613 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrick Howard · Founder, Strategic Machines</title>
+    <meta name="description" content="Patrick Howard: founder of Strategic Machines, building purpose-built AI machines on small open-weight models that run inside a business's own walls. Former IBM Vice President, Global Application Delivery.">
+    <meta property="og:title" content="Patrick Howard · Founder, Strategic Machines">
+    <meta property="og:description" content="Purpose-built AI machines, private by design. Four decades of delivering complex systems, from IBM's global portfolio to small language models on a box.">
+    <meta property="og:image" content="https://pdhoward.github.io/logo.png">
+    <link rel="icon" href="logo.png">
 
-  <head>
-    <title>Welcome</title>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="stylesheets/style.css">
-  </head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
-  <body>
-    <table>
-      <tr>
-        <td style= "width:30%;">
-          <img class = "newappIcon" src="images/helpbot.jpg">
-        </td>
-        <td>
-          <h1 id="message">Patrick Howard Portfolio</h1>
-          <p class='description'></p> I build <span class = "red">intelligent</span> low-latency <span class = "blue">brand interactions</span>.
-        </td>
-      </tr>
-    </table>
-    <div class="container">
-      <a href="https://pdhoward.github.io/calendar" class="github"><i class="fa fa-calendar"></i></a>
-    </div>
-  </body>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { bg: '#0f1115', card: '#1a1d23', lighter: '#22262e' },
+                        accent: { DEFAULT: '#3b82f6', hover: '#2563eb', light: 'rgba(59,130,246,0.1)' },
+                        text: { primary: '#ffffff', secondary: '#aab2bf' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
 
+    <style>
+        body { background-color: #0f1115; color: #ffffff; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f1115; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+        .glass-card {
+            background: rgba(26, 29, 35, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .skill-tag { transition: all 0.3s ease; }
+        .skill-tag:hover { background-color: #3b82f6; color: white; transform: translateY(-2px); }
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-accent selection:text-white">
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-800 bg-dark-bg/90 backdrop-blur-md">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" class="flex items-center gap-3">
+                <img src="logo.png" alt="" class="w-8 h-8 rounded">
+                <span class="text-xl font-bold whitespace-nowrap text-white">PH<span class="text-accent">.</span></span>
+            </a>
+            <button id="menu-btn" class="md:hidden text-gray-300 text-xl" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <div class="hidden md:block w-full md:w-auto" id="navbar">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-6 md:mt-0">
+                    <li><a href="#about" class="block py-2 px-3 text-gray-300 hover:text-accent transition-colors">About</a></li>
+                    <li><a href="#machines" class="block py-2 px-3 text-gray-300 hover:text-accent transition-colors">Strategic Machines</a></li>
+                    <li><a href="#experience" class="block py-2 px-3 text-gray-300 hover:text-accent transition-colors">Experience</a></li>
+                    <li><a href="#skills" class="block py-2 px-3 text-gray-300 hover:text-accent transition-colors">Skills</a></li>
+                    <li><a href="#opensource" class="block py-2 px-3 text-gray-300 hover:text-accent transition-colors">Open Source</a></li>
+                    <li><a href="#writing" class="block py-2 px-3 text-gray-300 hover:text-accent transition-colors">Writing</a></li>
+                    <li><a href="#contact" class="block py-2 px-3 text-accent hover:text-white transition-colors font-semibold">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-40 pb-20 flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 grid-bg -z-10"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
+        <div class="absolute bottom-20 left-0 w-72 h-72 bg-blue-900/20 rounded-full blur-3xl -z-10"></div>
+        <div class="container mx-auto px-4 text-center z-10">
+
+            <div class="mb-8 relative inline-block group" data-aos="fade-down">
+                <div class="absolute -inset-1 bg-gradient-to-r from-accent to-blue-600 rounded-full blur opacity-25 group-hover:opacity-75 transition duration-1000"></div>
+                <!-- Swap logo.png for a headshot (e.g. headshot.jpg) if you prefer -->
+                <img src="logo.png" alt="Strategic Machines" class="relative w-40 h-40 rounded-full border-4 border-dark-card object-contain bg-white p-4 shadow-2xl mx-auto">
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight" data-aos="fade-up" data-aos-delay="100">
+                Patrick <span class="text-accent">Howard</span>
+            </h1>
+            <p class="text-lg md:text-xl font-mono text-accent mb-6" data-aos="fade-up" data-aos-delay="150">
+                Founder, Strategic Machines · Former IBM VP, Global Application Delivery
+            </p>
+            <p class="text-xl md:text-2xl text-text-secondary mb-8 max-w-3xl mx-auto font-light" data-aos="fade-up" data-aos-delay="200">
+                Four decades of delivering complex systems, from IBM's 2,400-application global portfolio to
+                purpose-built AI machines that run on small open-weight models, inside a business's own walls.
+            </p>
+
+            <div class="flex justify-center gap-6 mb-10" data-aos="fade-up" data-aos-delay="300">
+                <a href="https://github.com/pdhoward" target="_blank" rel="noopener" class="text-2xl text-text-secondary hover:text-accent transition-transform hover:scale-110" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/patrickhowardusa/" target="_blank" rel="noopener" class="text-2xl text-text-secondary hover:text-accent transition-transform hover:scale-110" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://x.com/urban_coder" target="_blank" rel="noopener" class="text-2xl text-text-secondary hover:text-accent transition-transform hover:scale-110" title="X"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://strategicmachines.ai" target="_blank" rel="noopener" class="text-2xl text-text-secondary hover:text-accent transition-transform hover:scale-110" title="Strategic Machines"><i class="fas fa-globe"></i></a>
+                <a href="https://blog.strategicmachines.ai" target="_blank" rel="noopener" class="text-2xl text-text-secondary hover:text-accent transition-transform hover:scale-110" title="Blog"><i class="fas fa-pen-nib"></i></a>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4" data-aos="fade-up" data-aos-delay="400">
+                <a href="#machines" class="bg-accent hover:bg-accent-hover text-white font-semibold px-6 py-3 rounded-lg transition-colors">See the machines</a>
+                <a href="#contact" class="border border-gray-600 hover:border-accent text-gray-200 font-semibold px-6 py-3 rounded-lg transition-colors">Get in touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="pb-16">
+        <div class="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="glass-card rounded-xl p-6 text-center" data-aos="zoom-in">
+                <div class="text-4xl font-bold gradient-text">$1B</div>
+                <div class="text-sm text-text-secondary mt-2">budget led at IBM</div>
+            </div>
+            <div class="glass-card rounded-xl p-6 text-center" data-aos="zoom-in" data-aos-delay="50">
+                <div class="text-4xl font-bold gradient-text">8,000</div>
+                <div class="text-sm text-text-secondary mt-2">engineers in 40+ countries</div>
+            </div>
+            <div class="glass-card rounded-xl p-6 text-center" data-aos="zoom-in" data-aos-delay="100">
+                <div class="text-4xl font-bold gradient-text">2,400</div>
+                <div class="text-sm text-text-secondary mt-2">applications in the portfolio</div>
+            </div>
+            <div class="glass-card rounded-xl p-6 text-center" data-aos="zoom-in" data-aos-delay="150">
+                <div class="text-4xl font-bold gradient-text">4</div>
+                <div class="text-sm text-text-secondary mt-2">patents awarded</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-3xl font-bold mb-12 text-center" data-aos="fade-up">About <span class="text-accent">Me</span></h2>
+            <div class="glass-card rounded-xl p-8 space-y-5 text-text-secondary leading-relaxed text-lg" data-aos="fade-up">
+                <p>
+                    I have spent my career where software meets the business: making large, complex, mission-critical
+                    systems deliver. At IBM I was Vice President for Global Application Delivery, reporting to the CIO and
+                    responsible for the software behind every critical business process worldwide: manufacturing, procurement,
+                    sales, service and finance.
+                </p>
+                <p>
+                    The software industry is now changing faster than at any other time. Models write code,
+                    agents run work, and the cost of intelligence keeps falling. I founded <strong class="text-white">Strategic Machines</strong>
+                    on a simple conviction about what that means for most businesses:
+                </p>
+                <blockquote class="border-l-4 border-accent pl-5 text-white text-xl font-medium">
+                    Most businesses don't need a frontier model to book an appointment or code a medical record.
+                    They need a machine that does one job well, follows their rules, and keeps their data at home.
+                </blockquote>
+                <p>
+                    So we build exactly that: fully tested, open-weight small language models, each owning a single job,
+                    running in the cloud or on a machine at the customer's site. Your business rules, your data, your machine.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Machines -->
+    <section id="machines" class="py-20 bg-dark-lighter">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-4 text-center" data-aos="fade-up">Strategic <span class="text-accent">Machines</span></h2>
+            <p class="text-center text-text-secondary max-w-3xl mx-auto mb-12" data-aos="fade-up">
+                Purpose-built intelligence. Private by design. AI machines that each take responsibility for one job,
+                and run inside our clients' own walls.
+            </p>
+
+            <!-- Principles -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto mb-16">
+                <div class="bg-dark-card rounded-xl border border-gray-800 p-6" data-aos="fade-up">
+                    <i class="fas fa-bullseye text-2xl text-accent mb-4"></i>
+                    <h3 class="text-lg font-bold mb-2">Fit for purpose</h3>
+                    <p class="text-sm text-text-secondary">One machine, one job, with the business's rules, prices and policies kept as data it can review and change in minutes.</p>
+                </div>
+                <div class="bg-dark-card rounded-xl border border-gray-800 p-6" data-aos="fade-up" data-aos-delay="50">
+                    <i class="fas fa-shield-halved text-2xl text-emerald-400 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-2">Private by construction</h3>
+                    <p class="text-sm text-text-secondary">Small open-weight models on hardware the client owns. Customer records never leave the building.</p>
+                </div>
+                <div class="bg-dark-card rounded-xl border border-gray-800 p-6" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-vial-circle-check text-2xl text-purple-400 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-2">Tested continuously</h3>
+                    <p class="text-sm text-text-secondary">Every new model, rule or change is scored against the customer's own cases before it goes live. Every decision is traceable.</p>
+                </div>
+                <div class="bg-dark-card rounded-xl border border-gray-800 p-6" data-aos="fade-up" data-aos-delay="150">
+                    <i class="fas fa-receipt text-2xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-2">Priced like equipment</h3>
+                    <p class="text-sm text-text-secondary">Not metered like a utility. No per-token bill that grows with every call.</p>
+                </div>
+            </div>
+
+            <!-- Accelerator -->
+            <div class="max-w-5xl mx-auto glass-card rounded-xl p-8 mb-16 flex flex-col md:flex-row gap-6 items-start" data-aos="fade-up">
+                <i class="fas fa-gears text-4xl text-accent"></i>
+                <div>
+                    <h3 class="text-2xl font-bold mb-2">The Accelerator</h3>
+                    <p class="text-text-secondary">
+                        Behind every machine is our crew of AI agents. It reads a business's sources, derives its rules and
+                        data, then builds, tests and deploys the machine. Agents work; code checks every action.
+                        It's the software-delivery discipline I practiced at IBM, rebuilt for a world where most of the
+                        engineering team is software.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="text-xs font-mono text-accent bg-accent/10 px-2 py-1 rounded">Agent crews</span>
+                        <span class="text-xs font-mono text-accent bg-accent/10 px-2 py-1 rounded">Rules as data</span>
+                        <span class="text-xs font-mono text-accent bg-accent/10 px-2 py-1 rounded">Continuous evals</span>
+                        <span class="text-xs font-mono text-accent bg-accent/10 px-2 py-1 rounded">OpenAPI per machine</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-8 text-center" data-aos="fade-up">Featured <span class="text-accent">Machines</span></h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+
+                <div class="bg-dark-card rounded-xl border border-gray-800 overflow-hidden hover:shadow-2xl hover:border-accent/50 transition-all flex flex-col" data-aos="flip-up">
+                    <div class="p-6 h-full flex flex-col">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fas fa-calendar-check text-3xl text-accent"></i>
+                            <h4 class="text-xl font-bold">Reservation Machine</h4>
+                        </div>
+                        <p class="text-text-secondary mb-6 flex-grow text-sm leading-relaxed">
+                            Books, moves and cancels appointments by voice or chat, against the live calendar, under the
+                            business's own policies.
+                        </p>
+                        <div class="mt-auto pt-4 border-t border-gray-800 flex flex-col gap-3">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs font-mono text-accent bg-accent/10 px-2 py-1 rounded">Voice + chat</span>
+                                <span class="text-xs font-mono text-accent bg-accent/10 px-2 py-1 rounded">Tool use</span>
+                            </div>
+                            <a href="https://strategicmachines.ai/machines/reservation/try" target="_blank" rel="noopener" class="self-start text-xs font-semibold text-white bg-accent/20 hover:bg-accent/40 border border-accent/40 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"><i class="fas fa-play"></i> Try it</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-dark-card rounded-xl border border-gray-800 overflow-hidden hover:shadow-2xl hover:border-emerald-400/50 transition-all flex flex-col" data-aos="flip-up" data-aos-delay="50">
+                    <div class="p-6 h-full flex flex-col">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fas fa-notes-medical text-3xl text-emerald-400"></i>
+                            <h4 class="text-xl font-bold">Medical Coder Machine</h4>
+                        </div>
+                        <p class="text-text-secondary mb-6 flex-grow text-sm leading-relaxed">
+                            Suggests the ICD-10 codes for each visit, with the guideline and the note behind every code,
+                            on a machine in the practice. Patient records stay on the machine.
+                        </p>
+                        <div class="mt-auto pt-4 border-t border-gray-800 flex flex-col gap-3">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">ICD-10-CM</span>
+                                <span class="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">Evidence per code</span>
+                                <span class="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">On-prem SLM</span>
+                            </div>
+                            <a href="https://strategicmachines.ai/machines/medical-coder/try" target="_blank" rel="noopener" class="self-start text-xs font-semibold text-white bg-emerald-500/20 hover:bg-emerald-500/40 border border-emerald-400/40 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"><i class="fas fa-play"></i> Try it</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-dark-card rounded-xl border border-gray-800 overflow-hidden hover:shadow-2xl hover:border-purple-400/50 transition-all flex flex-col" data-aos="flip-up" data-aos-delay="100">
+                    <div class="p-6 h-full flex flex-col">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fas fa-hotel text-3xl text-purple-400"></i>
+                            <h4 class="text-xl font-bold">Stays &amp; Front Desk</h4>
+                        </div>
+                        <p class="text-text-secondary mb-6 flex-grow text-sm leading-relaxed">
+                            Stays turns guest inquiries into direct bookings under the property's own stay rules.
+                            Front Desk answers visitors from the business's own pages and hands them to the right machine
+                            or a person.
+                        </p>
+                        <div class="mt-auto pt-4 border-t border-gray-800 flex flex-col gap-3">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs font-mono text-purple-400 bg-purple-400/10 px-2 py-1 rounded">Hospitality</span>
+                                <span class="text-xs font-mono text-purple-400 bg-purple-400/10 px-2 py-1 rounded">Routing</span>
+                            </div>
+                            <a href="https://strategicmachines.ai/machines" target="_blank" rel="noopener" class="self-start text-xs font-semibold text-white bg-purple-500/20 hover:bg-purple-500/40 border border-purple-400/40 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"><i class="fas fa-external-link-alt"></i> All machines</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-text-secondary mt-10 text-sm" data-aos="fade-up">
+                In design: order processing, revenue recovery, payment fraud screening, private data guarding, contract obligations and more.
+            </p>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center" data-aos="fade-up">Professional <span class="text-accent">Experience</span></h2>
+            <div class="max-w-4xl mx-auto space-y-8">
+
+                <div class="relative pl-8 border-l-2 border-gray-700" data-aos="fade-right">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-accent"></div>
+                    <div class="bg-dark-card p-6 rounded-lg ml-4 shadow-lg">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-bold">Founder</h3>
+                            <span class="text-accent font-mono">2014 – Present</span>
+                        </div>
+                        <h4 class="text-lg text-gray-400 mb-4">Strategic Machines, Inc · Austin, Texas</h4>
+                        <ul class="list-disc list-inside text-text-secondary space-y-2 text-sm md:text-base">
+                            <li>Connecting businesses to the conversational economy through AI: reservation systems, product search and selection, card payment and customer service, by voice and chat.</li>
+                            <li>Built <strong class="text-white">the Accelerator</strong>, an agent crew that derives a business's rules and data from its own sources and builds, tests and deploys a purpose-built machine.</li>
+                            <li>Ships machines on <strong class="text-white">small open-weight language models</strong> that run on NVIDIA hardware at the customer's site, with every machine scored continuously against its own test cases and exposed through a documented OpenAPI.</li>                          
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-gray-700" data-aos="fade-right" data-aos-delay="50">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-yellow-500"></div>
+                    <div class="bg-dark-card p-6 rounded-lg ml-4 shadow-lg">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-bold">Part-time Instructor, Coding Bootcamp</h3>
+                            <span class="text-accent font-mono">2017 – 2021</span>
+                        </div>
+                        <h4 class="text-lg text-gray-400 mb-4">University of North Carolina at Charlotte</h4>
+                        <ul class="list-disc list-inside text-text-secondary space-y-2 text-sm md:text-base">
+                            <li>Helping to raise the next ring of IT leadership. Taught five cohorts of a rigorous six-month full-stack program: React, Node, TS, Python, Nextjs, APIs, SQL, MongoDB and Firebase.</li>
+                            <li>85%+ of graduates placed within 90 days; NPS of 93 for the latest class.</li>
+                            <li>Lead instructor for one semester of Red Ventures' "Road to Hire", preparing high-school students for IT jobs in Charlotte.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-gray-700" data-aos="fade-right" data-aos-delay="100">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-400"></div>
+                    <div class="bg-dark-card p-6 rounded-lg ml-4 shadow-lg">
+                        <div class="flex flex-col md:flex-row justify-between mb-2">
+                            <h3 class="text-xl font-bold">Vice President, Global Application Development &amp; Technology Strategy</h3>
+                            <span class="text-accent font-mono">1992 – 2013</span>
+                        </div>
+                        <h4 class="text-lg text-gray-400 mb-4">IBM</h4>
+                        <ul class="list-disc list-inside text-text-secondary space-y-2 text-sm md:text-base">
+                            <li>Led worldwide software delivery for every IBM division, reporting to the CIO: <strong class="text-white">2,400+ applications, 8,000 engineers, 40+ countries, a $1B budget</strong>. Met or beat every financial and operational target for 16 straight quarters.</li>
+                            <li>Directed a 36-month transformation to "time-based performance" in software delivery across the whole portfolio, built on continuous-delivery practices and platforms: Significant measureable gains in cycle time, quality, speed and reuse.</li>
+                            <li>Redesigned how IBM deploys consultants around an <strong class="text-white">open-marketplace model</strong> touching 150,000 professionals, covered by the Wall Street Journal, Business Week and Business 2.0.</li>
+                            <li>Led recovery of several troubled projects including a World Bank-funded core banking implementation spanning 700 branches and 25 products; consolidated two merged banks' 27 applications, saving $10M a year; led the SAP integration for IBM's Blue Harmony program ahead of schedule and under budget.</li>
+                            <li>As strategy and operations leader for Global Business Services, cut $100M in annual operating cost during the PwC Consulting integration. Global leader for Technology Strategy and cloud consulting, advising CIOs across financial services and telecom (Telstra, Bansefi, Itaú Unibanco and others).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-20 bg-dark-lighter">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-3xl font-bold mb-12 text-center" data-aos="fade-up">Technical &amp; <span class="text-accent">Leadership</span> Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card rounded-xl p-6" data-aos="fade-up">
+                    <h3 class="text-lg font-bold mb-4"><i class="fas fa-microchip text-accent mr-2"></i>AI Systems</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Small language models</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Agent orchestration</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Tool use / MCP</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Evals &amp; benchmarking</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Voice AI</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Ollama · vLLM</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">NVIDIA DGX Spark</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Anthropic · OpenAI APIs</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Privacy &amp; PII guarding</span>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-6" data-aos="fade-up" data-aos-delay="50">
+                    <h3 class="text-lg font-bold mb-4"><i class="fas fa-code text-emerald-400 mr-2"></i>Engineering</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">TypeScript</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Next.js · React</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Node · Hono</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Python</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">PostgreSQL · Supabase</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">MongoDB</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">OpenAPI</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Vercel · AWS</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">SDLC</span>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-6" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-lg font-bold mb-4"><i class="fas fa-sitemap text-purple-400 mr-2"></i>Delivery &amp; Leadership</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Global delivery at scale</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Digital transformation</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Program recovery</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Continuous delivery</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">Agile at scale</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">CIO advisory</span>
+                        <span class="skill-tag text-sm bg-dark-card border border-gray-700 px-3 py-1 rounded-full">CPA · CMA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open Source -->
+    <section id="opensource" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-4 text-center" data-aos="fade-up">Open <span class="text-accent">Source</span></h2>
+            <p class="text-center text-text-secondary max-w-3xl mx-auto mb-12" data-aos="fade-up">
+                Small, working tools that show the patterns behind our machines: models that propose, code that checks,
+                and testing that never stops.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+
+                <div class="bg-dark-card rounded-xl border border-gray-800 hover:border-accent/50 hover:shadow-2xl transition-all p-6 flex flex-col" data-aos="flip-up">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-cubes text-3xl text-accent"></i>
+                        <h3 class="text-xl font-bold">one-job-machine</h3>
+                    </div>
+                    <p class="text-text-secondary text-sm leading-relaxed flex-grow mb-6">
+                        A starter template for an AI machine that owns one job: rules kept as data, a small model that proposes,
+                        code that checks every action before it happens, an audit log of every request, and an OpenAPI page.
+                    </p>
+                    <div class="pt-4 border-t border-gray-800 flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-mono text-accent bg-accent/10 px-2 py-1 rounded">TypeScript</span>
+                        <span class="text-xs font-mono text-accent bg-accent/10 px-2 py-1 rounded">Tool use</span>
+                        <span class="text-xs font-mono text-accent bg-accent/10 px-2 py-1 rounded">Guardrails in code</span>
+                        <a href="https://github.com/pdhoward/one-job-machine" target="_blank" rel="noopener" class="ml-auto text-xs font-medium text-gray-300 hover:text-white bg-dark-bg hover:bg-gray-800 border border-gray-700 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+
+                <div class="bg-dark-card rounded-xl border border-gray-800 hover:border-purple-400/50 hover:shadow-2xl transition-all p-6 flex flex-col" data-aos="flip-up" data-aos-delay="50">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-wave-square text-3xl text-purple-400"></i>
+                        <h3 class="text-xl font-bold">voice-agent-bench</h3>
+                    </div>
+                    <p class="text-text-secondary text-sm leading-relaxed flex-grow mb-6">
+                        Tests a voice agent at scale: generates thousands of caller conversations across personas, drives them
+                        through real text-to-speech and speech-to-text, and scores task success, confirmation precision,
+                        word error rate and latency.
+                    </p>
+                    <div class="pt-4 border-t border-gray-800 flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-mono text-purple-400 bg-purple-400/10 px-2 py-1 rounded">Voice AI</span>
+                        <span class="text-xs font-mono text-purple-400 bg-purple-400/10 px-2 py-1 rounded">Evals at scale</span>
+                        <span class="text-xs font-mono text-purple-400 bg-purple-400/10 px-2 py-1 rounded">TTS · STT</span>
+                        <a href="https://github.com/pdhoward/voice-agent-bench" target="_blank" rel="noopener" class="ml-auto text-xs font-medium text-gray-300 hover:text-white bg-dark-bg hover:bg-gray-800 border border-gray-700 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+
+                <div class="bg-dark-card rounded-xl border border-gray-800 hover:border-yellow-400/50 hover:shadow-2xl transition-all p-6 flex flex-col" data-aos="flip-up" data-aos-delay="100">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-stopwatch text-3xl text-yellow-400"></i>
+                        <h3 class="text-xl font-bold">slm-clock-bench</h3>
+                    </div>
+                    <p class="text-text-secondary text-sm leading-relaxed flex-grow mb-6">
+                        Benchmarks small language models by clock time: pass rate on scripted conversations, latency, and what a
+                        run actually costs on a GPU you rent or own. Works with Ollama, vLLM and any OpenAI-compatible server.
+                    </p>
+                    <div class="pt-4 border-t border-gray-800 flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-mono text-yellow-400 bg-yellow-400/10 px-2 py-1 rounded">SLMs</span>
+                        <span class="text-xs font-mono text-yellow-400 bg-yellow-400/10 px-2 py-1 rounded">Benchmarking</span>
+                        <span class="text-xs font-mono text-yellow-400 bg-yellow-400/10 px-2 py-1 rounded">Cost per run</span>
+                        <a href="https://github.com/pdhoward/slm-clock-bench" target="_blank" rel="noopener" class="ml-auto text-xs font-medium text-gray-300 hover:text-white bg-dark-bg hover:bg-gray-800 border border-gray-700 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+
+                <div class="bg-dark-card rounded-xl border border-gray-800 hover:border-emerald-400/50 hover:shadow-2xl transition-all p-6 flex flex-col" data-aos="flip-up" data-aos-delay="150">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-user-shield text-3xl text-emerald-400"></i>
+                        <h3 class="text-xl font-bold">pii-guard-lite</h3>
+                    </div>
+                    <p class="text-text-secondary text-sm leading-relaxed flex-grow mb-6">
+                        Removes personal data locally before text goes to an outside AI service, and restores it in the answer.
+                        Checksum-validated cards and IBANs, consistent placeholders, and a leak-rate benchmark that drops into CI.
+                    </p>
+                    <div class="pt-4 border-t border-gray-800 flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">Python</span>
+                        <span class="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">Privacy</span>
+                        <span class="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">Zero dependencies</span>
+                        <a href="https://github.com/pdhoward/pii-guard-lite" target="_blank" rel="noopener" class="ml-auto text-xs font-medium text-gray-300 hover:text-white bg-dark-bg hover:bg-gray-800 border border-gray-700 px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Writing -->
+    <section id="writing" class="py-20 bg-dark-lighter">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl font-bold mb-4 text-center" data-aos="fade-up">Recent <span class="text-accent">Writing</span></h2>
+            <p class="text-center text-text-secondary mb-12" data-aos="fade-up">On small models, AI organizations and the future of software delivery, at <a href="https://blog.strategicmachines.ai" class="text-accent hover:underline" target="_blank" rel="noopener">blog.strategicmachines.ai</a></p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="https://blog.strategicmachines.ai/blog/legacy/2026-12-20-disrupt/document" target="_blank" rel="noopener" class="bg-dark-card rounded-xl border border-gray-800 hover:border-accent/50 p-6 transition-all block" data-aos="fade-up">
+                    <span class="text-xs font-mono text-accent">Dec 2026</span>
+                    <h3 class="text-lg font-bold mt-1 mb-2">Disruption Theory and Open Weights</h3>
+                    <p class="text-sm text-text-secondary">Why small, owned AI disrupts the enterprise software vendors, with medical coding as the case.</p>
+                </a>
+                <a href="https://blog.strategicmachines.ai/blog/legacy/2026-12-08-modeltest/document" target="_blank" rel="noopener" class="bg-dark-card rounded-xl border border-gray-800 hover:border-accent/50 p-6 transition-all block" data-aos="fade-up" data-aos-delay="50">
+                    <span class="text-xs font-mono text-accent">Dec 2026</span>
+                    <h3 class="text-lg font-bold mt-1 mb-2">Clock Time: Benchmarking Small Language Models</h3>
+                    <p class="text-sm text-text-secondary">456 conversations in 61 minutes for about 80 cents.</p>
+                </a>
+                <a href="https://blog.strategicmachines.ai/blog/legacy/2026-11-25-tinymodel/document" target="_blank" rel="noopener" class="bg-dark-card rounded-xl border border-gray-800 hover:border-accent/50 p-6 transition-all block" data-aos="fade-up">
+                    <span class="text-xs font-mono text-accent">Nov 2026</span>
+                    <h3 class="text-lg font-bold mt-1 mb-2">The Case for Tiny Language Models</h3>
+                    <p class="text-sm text-text-secondary">Why a small model that owns one job beats a giant one that knows everything.</p>
+                </a>
+                <a href="https://blog.strategicmachines.ai/blog/legacy/2026-10-23-unleashed/document" target="_blank" rel="noopener" class="bg-dark-card rounded-xl border border-gray-800 hover:border-accent/50 p-6 transition-all block" data-aos="fade-up" data-aos-delay="50">
+                    <span class="text-xs font-mono text-accent">Oct 2026</span>
+                    <h3 class="text-lg font-bold mt-1 mb-2">Human in the Loop is Fiction</h3>
+                    <p class="text-sm text-text-secondary">Tethering the human to the loop, and what really keeps AI work in control.</p>
+                </a>
+                <a href="https://blog.strategicmachines.ai/blog/legacy/2026-09-05-uncharted/document" target="_blank" rel="noopener" class="bg-dark-card rounded-xl border border-gray-800 hover:border-accent/50 p-6 transition-all block" data-aos="fade-up">
+                    <span class="text-xs font-mono text-accent">Sep 2026</span>
+                    <h3 class="text-lg font-bold mt-1 mb-2">The Death of the Hourly Billing Rate</h3>
+                    <p class="text-sm text-text-secondary">AI annihilates time and space, and the consulting business model with it.</p>
+                </a>
+                <a href="https://blog.strategicmachines.ai/blog/legacy/2026-08-18-sourcecode/document" target="_blank" rel="noopener" class="bg-dark-card rounded-xl border border-gray-800 hover:border-accent/50 p-6 transition-all block" data-aos="fade-up" data-aos-delay="50">
+                    <span class="text-xs font-mono text-accent">Aug 2026</span>
+                    <h3 class="text-lg font-bold mt-1 mb-2">The Death of Source Code</h3>
+                    <p class="text-sm text-text-secondary">Reaching singularity with software delivery.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recognition -->
+    <section class="py-20">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-3xl font-bold mb-12 text-center" data-aos="fade-up">Recognition &amp; <span class="text-accent">Education</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-xl p-6" data-aos="fade-up">
+                    <h3 class="font-bold mb-3"><i class="fas fa-award text-yellow-400 mr-2"></i>Recognition</h3>
+                    <ul class="text-sm text-text-secondary space-y-2">
+                        <li>Multiple IBM Golden Circle Awards</li>
+                        <li>4 patents in CRM workflow and workforce practices</li>
+                        <li>CPA and CMA</li>
+                    </ul>
+                </div>
+                <div class="glass-card rounded-xl p-6" data-aos="fade-up" data-aos-delay="50">
+                    <h3 class="font-bold mb-3"><i class="fas fa-microphone text-accent mr-2"></i>Speaking</h3>
+                    <ul class="text-sm text-text-secondary space-y-2">
+                        <li>Numerous Customer and Board Retreats - AI Opportunities (2022-Present)</li>
+                        <li>RPI Data Analytics Conference (2017)</li>
+                        <li>CAST Conference, Paris (2013)</li>
+                        <li>Handelsblatt Conference, Munich (2012)</li>
+                        <li>Sberbank Conference, Moscow (2011)</li>
+                        <li>Many IBM customer conferences</li>
+                    </ul>
+                </div>
+                <div class="glass-card rounded-xl p-6" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="font-bold mb-3"><i class="fas fa-graduation-cap text-emerald-400 mr-2"></i>Education</h3>
+                    <ul class="text-sm text-text-secondary space-y-2">
+                        <li>Ohio State University: Master's, concentration in computer science</li>
+                        <li>Miami University (Ohio): BS, Accounting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 border-t border-gray-800 text-center">
+        <div class="container mx-auto px-4 max-w-3xl" data-aos="fade-up">
+            <h2 class="text-3xl font-bold mb-4">Have a job you'd like a machine to <span class="text-accent">own</span>?</h2>
+            <p class="text-text-secondary mb-8">I'm always glad to talk about AI, complex systems and where software delivery goes next.</p>
+            <div class="flex flex-wrap justify-center gap-4 mb-10">
+                <a href="https://strategicmachines.ai/#waitlist" target="_blank" rel="noopener" class="bg-accent hover:bg-accent-hover text-white font-semibold px-6 py-3 rounded-lg transition-colors">Talk to Strategic Machines</a>
+                <a href="https://www.linkedin.com/in/patrickhowardusa/" target="_blank" rel="noopener" class="border border-gray-600 hover:border-accent text-gray-200 font-semibold px-6 py-3 rounded-lg transition-colors"><i class="fab fa-linkedin-in mr-2"></i>Connect on LinkedIn</a>
+            </div>
+            <div class="glass-card rounded-xl p-8 mb-10 max-w-2xl mx-auto">
+                <h3 class="text-2xl font-bold mb-2"><i class="fas fa-microphone-lines text-accent mr-2"></i>Need a speaker on AI at your next executive retreat?</h3>
+                <p class="text-text-secondary mb-6">Where AI is taking software, delivery and the enterprise, from someone who ran delivery at IBM scale and now builds the machines.</p>
+                <button id="copy-email" type="button" data-email="pdhoward@strategicmachines.ai" class="bg-accent hover:bg-accent-hover text-white font-semibold px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2">
+                    <i class="fas fa-envelope"></i><span id="copy-email-label">Contact me: copy email</span>
+                </button>
+                <p class="text-sm text-text-secondary mt-4 font-mono">
+                    <a href="mailto:pdhoward@strategicmachines.ai?subject=Speaking%20inquiry" class="hover:text-accent">pdhoward@strategicmachines.ai</a>
+                </p>
+            </div>
+            <p class="text-xs text-gray-500">© 2026 Patrick Howard · Strategic Machines, Inc.</p>
+        </div>
+    </section>
+
+    <script>
+        AOS.init({ duration: 700, once: true });
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('navbar').classList.toggle('hidden');
+        });
+        const copyBtn = document.getElementById('copy-email');
+        copyBtn.addEventListener('click', async () => {
+            const email = copyBtn.dataset.email;
+            const label = document.getElementById('copy-email-label');
+            try {
+                await navigator.clipboard.writeText(email);
+                label.textContent = 'Copied: ' + email;
+            } catch {
+                window.location.href = 'mailto:' + email + '?subject=Speaking%20inquiry';
+            }
+            setTimeout(() => { label.textContent = 'Contact me: copy email'; }, 3000);
+        });
+    </script>
+</body>
 </html>

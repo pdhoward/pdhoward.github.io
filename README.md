@@ -1,2 +1,5 @@
 # pdhoward.github.io
-My very cool site seems to be offline
+
+Personal site of Patrick Howard, founder of [Strategic Machines](https://strategicmachines.ai). Live at https://pdhoward.github.io
+
+A single static page: Tailwind, Font Awesome and AOS from CDNs, no build step.
